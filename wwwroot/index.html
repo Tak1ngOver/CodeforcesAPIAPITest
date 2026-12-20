@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Random Codeforces Problem</title>
+
+  <!-- Alpine.js: the only dependency. No installation or build step needed. -->
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.9/dist/cdn.min.js"></script>
+
+  <style>
+    /* ===== STYLES ===== */
+    :root {
+      --bg: #ffffff;
+      --text: #1f2933;
+      --muted: #616e7c;
+      --border: #cbd2d9;
+      --accent: #2f4a6d;
+      --error: #b42318;
+    }
+    * { box-sizing: border-box; }
+    [x-cloak] { display: none !important; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.5;
+    }
+    main { max-width: 640px; margin: 0 auto; padding: 24px 16px 48px; }
+
+    header { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    h1 { font-size: 1.4rem; margin: 0; }
+
+    .field { margin-top: 24px; }
+    label, .label { display: block; font-weight: 600; margin-bottom: 6px; }
+    .hint { color: var(--muted); font-size: 0.875rem; margin: 0 0 8px; }
+    .error { color: var(--error); font-size: 0.875rem; margin: 6px 0 0; }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 8px 10px;
+      font: inherit;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+    }
+    input.invalid { border-color: var(--error); }
+
+    /* Dropdown lists (rating and tags) */
+    .dropdown { position: relative; }
+    .dropdown-button {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      text-align: left;
+      color: var(--text);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .dropdown-button.invalid { border-color: var(--error); }
+    .dropdown-button span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .dropdown-panel {
+      position: absolute;
+      z-index: 10;
+      left: 0;
+      right: 0;
+      margin-top: 4px;
+      max-height: 260px;
+      overflow-y: auto;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+    }
+    .option { display: flex; align-items: center; gap: 8px; margin: 0; padding: 6px 10px; font-weight: 400; cursor: pointer; }
+    .option:hover { background: #f0f3f6; }
+
+    /* Date filter */
+    .date-row { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 6px; }
+    .check { display: flex; align-items: center; gap: 8px; margin: 0; font-weight: 400; cursor: pointer; }
+    .small {
+      padding: 2px 8px;
+      font-size: 0.8125rem;
+      color: var(--accent);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    input[type="date"] { padding: 4px 8px; font: inherit; border: 1px solid var(--border); border-radius: 4px; }
+
+    /* Small toggle buttons (used for the language switch) */
+    .chip {
+      padding: 4px 10px;
+      font: inherit;
+      font-size: 0.875rem;
+      color: var(--text);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .chip.selected { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    button { font: inherit; }
+    .actions { margin-top: 28px; display: flex; gap: 8px; }
+    .primary, .secondary {
+      padding: 8px 16px;
+      border-radius: 4px;
+      border: 1px solid var(--accent);
+      cursor: pointer;
+    }
+    .primary { background: var(--accent); color: #fff; }
+    .secondary { background: var(--bg); color: var(--accent); }
+    button:disabled { opacity: 0.6; cursor: default; }
+
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    .lang button { padding: 2px 8px; }
+
+    .notice { margin-top: 24px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 4px; }
+    .notice.error-box { border-color: var(--error); color: var(--error); }
+
+    .result { margin-top: 24px; padding: 16px; border: 1px solid var(--border); border-radius: 4px; }
+    .result h2 { margin: 0 0 8px; font-size: 1.15rem; }
+    .result p { margin: 4px 0; }
+    .result a { color: var(--accent); }
+  </style>
+</head>
+
+<body>
+<!-- Everything inside <main> is controlled by the app() function at the bottom of the file -->
+<main x-data="app()" x-cloak>
+
+  <header>
+    <h1 x-text="t('title')"></h1>
+    <div class="lang">
+      <button type="button" class="chip" :class="{ selected: lang === 'en' }" @click="setLang('en')">EN</button>
+      <button type="button" class="chip" :class="{ selected: lang === 'ru' }" @click="setLang('ru')">RU</button>
+    </div>
+  </header>
+
+  <!-- 1. Handle -->
+  <div class="field">
+    <label for="handle" x-text="t('handleLabel')"></label>
+    <input id="handle" type="text" x-model="handle"
+           :class="{ invalid: handleError }"
+           :placeholder="t('handlePlaceholder')"
+           autocomplete="off"
+           @input="handleError = ''"
+           @keydown.enter="getProblem()">
+    <p class="error" x-show="handleError" x-text="t(handleError)"></p>
+  </div>
+
+  <!-- 2. Rating -->
+  <div class="field">
+    <span class="label" x-text="t('ratingLabel')"></span>
+    <!-- "open" only exists inside this dropdown: it says whether the list is shown -->
+    <div class="dropdown" x-data="{ open: false }" @click.outside="open = false" @keydown.escape="open = false">
+      <button type="button" class="dropdown-button"
+              aria-haspopup="true" :aria-expanded="open" @click="open = !open">
+        <span x-text="ratings.length ? ratings.join(', ') : t('anyRating')"></span>
+        <span aria-hidden="true">▾</span>
+      </button>
+      <div class="dropdown-panel" x-show="open">
+        <template x-for="r in allRatings" :key="r">
+          <label class="option">
+            <input type="checkbox" :checked="ratings.includes(r)" @click="toggleRating(r)">
+            <span x-text="r"></span>
+          </label>
+        </template>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Tags -->
+  <div class="field">
+    <span class="label" x-text="t('tagsLabel')"></span>
+    <p class="hint" x-text="t('tagsHint')"></p>
+    <div class="dropdown" x-data="{ open: false }" @click.outside="open = false" @keydown.escape="open = false">
+      <button type="button" class="dropdown-button"
+              aria-haspopup="true" :aria-expanded="open" @click="open = !open">
+        <span x-text="tags.length ? tags.join(', ') : t('anyTags')"></span>
+        <span aria-hidden="true">▾</span>
+      </button>
+      <div class="dropdown-panel" x-show="open">
+        <template x-for="tag in allTags" :key="tag">
+          <label class="option">
+            <input type="checkbox" :checked="tags.includes(tag)" @click="toggleTag(tag)">
+            <span x-text="tag"></span>
+          </label>
+        </template>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. Date filter -->
+  <div class="field">
+    <span class="label" x-text="t('dateLabel')"></span>
+    <p class="hint" x-text="t('dateHint')"></p>
+    <div class="date-row">
+      <label class="check">
+        <!-- ticking the checkbox cancels a custom date, and vice versa -->
+        <input type="checkbox" x-model="onlyNew" @change="if (onlyNew) { customDate = ''; showDate = false }">
+        <span x-text="t('onlyNew')"></span>
+      </label>
+      <button type="button" class="small" @click="showDate = !showDate" x-text="t('chooseDate')"></button>
+    </div>
+    <div class="date-row" x-show="showDate">
+      <!-- type="date" gives a native calendar in every modern browser -->
+      <input type="date" x-model="customDate" :max="today" @change="if (customDate) onlyNew = false">
+      <button type="button" class="small" @click="customDate = ''" x-text="t('clearDate')"></button>
+    </div>
+  </div>
+
+  <!-- 5. Buttons -->
+  <div class="actions">
+    <button type="button" class="primary" :disabled="loading" @click="getProblem()"
+            x-text="loading ? t('loading') : t('getProblem')"></button>
+    <button type="button" class="secondary" :disabled="loading" @click="reset()" x-text="t('reset')"></button>
+  </div>
+
+  <!-- Messages: "no problems", server errors, network errors -->
+  <div class="notice" :class="{ 'error-box': notice.type === 'error' }" x-show="notice" role="status">
+    <span x-text="notice ? t(notice.key) + (notice.extra ? ' (' + notice.extra + ')' : '') : ''"></span>
+  </div>
+
+  <!-- Result -->
+  <section class="result" x-show="problem">
+    <template x-if="problem">
+      <div>
+        <h2 x-text="problem.contestId + problem.index + '. ' + problem.name"></h2>
+        <p><strong x-text="t('resultRating')"></strong>:
+           <span x-text="problem.rating ?? '—'"></span></p>
+        <p x-show="problem.tags && problem.tags.length">
+          <strong x-text="t('resultTags')"></strong>:
+          <span x-text="(problem.tags || []).join(', ')"></span></p>
+        <p><a :href="problemUrl(problem)" target="_blank" rel="noopener" x-text="t('open')"></a></p>
+      </div>
+    </template>
+  </section>
+
+</main>
+
+<script>
+  // ===== 1. SETTINGS (change these when needed) =====
+
+  // Where the backend lives. "" = same origin as this page.
+  // If the backend runs on another port, put its full address here,
+  // e.g. "https://localhost:7000". The backend must then allow CORS
+  // for the page's origin.
+  const API_BASE = "";
+  const ENDPOINT = "/GetRandomProblem";
+
+  // The "Only new problems" checkbox hides problems published before this date
+  // (format YYYY-MM-DD, read as UTC).
+  const NEW_PROBLEMS_DATE = "2023-01-01";
+
+  const MIN_RATING = 800;
+  const MAX_RATING = 3500;
+  const RATING_STEP = 100;
+
+  // Tag names exactly as on Codeforces (they are sent to the backend as-is).
+  const TAGS = [
+    "2-sat", "binary search", "bitmasks", "brute force", "chinese remainder theorem",
+    "combinatorics", "constructive algorithms", "data structures", "dfs and similar",
+    "divide and conquer", "dp", "dsu", "expression parsing", "fft", "flows", "games",
+    "geometry", "graph matchings", "graphs", "greedy", "hashing", "implementation",
+    "interactive", "math", "matrices", "meet-in-the-middle", "number theory",
+    "probabilities", "schedules", "shortest paths", "sortings", "string suffix structures",
+    "strings", "ternary search", "trees", "two pointers"
+  ];
+
+  // ===== 2. INTERFACE TEXT (add a new language by adding a new block) =====
+  const TEXT = {
+    en: {
+      title: "Random Codeforces Problem",
+      handleLabel: "Codeforces handle",
+      handlePlaceholder: "e.g. tourist",
+      ratingLabel: "Rating (optional)",
+      anyRating: "Any rating",
+      dateLabel: "Publication date",
+      dateHint: "Excludes problems published before the chosen date.",
+      onlyNew: "Only new problems (since 1 Jan 2023)",
+      chooseDate: "Choose date",
+      clearDate: "Clear",
+      anyTags: "Any tags",
+      tagsLabel: "Tags (optional)",
+      tagsHint: "A problem must have all selected tags. Leave empty for any tags.",
+      getProblem: "Get problem",
+      loading: "Loading…",
+      reset: "Reset",
+      errHandleEmpty: "Enter a handle.",
+      errUserNotFound: "User not found on Codeforces. Check the handle.",
+      errCodeforces: "Codeforces is not responding. Try again later.",
+      errNetwork: "Could not reach the server.",
+      errUnexpected: "Unexpected server response",
+      noProblems: "No problems found for these parameters.",
+      resultRating: "Rating",
+      resultTags: "Tags",
+      open: "Open on Codeforces"
+    },
+    ru: {
+      title: "Случайная задача Codeforces",
+      handleLabel: "Никнейм на Codeforces",
+      handlePlaceholder: "например, tourist",
+      ratingLabel: "Рейтинг (необязательно)",
+      anyRating: "Любой рейтинг",
+      dateLabel: "Дата публикации",
+      dateHint: "Исключает задачи, опубликованные раньше выбранной даты.",
+      onlyNew: "Только новые задачи (с 1 января 2023)",
+      chooseDate: "Выбрать дату",
+      clearDate: "Очистить",
+      anyTags: "Любые теги",
+      tagsLabel: "Теги (необязательно)",
+      tagsHint: "У задачи должны быть все выбранные теги. Если ничего не выбрано, подойдут любые.",
+      getProblem: "Получить задачу",
+      loading: "Загрузка…",
+      reset: "Сбросить",
+      errHandleEmpty: "Введите никнейм.",
+      errUserNotFound: "Пользователь не найден на Codeforces. Проверьте никнейм.",
+      errCodeforces: "Codeforces не отвечает. Попробуйте позже.",
+      errNetwork: "Не удалось связаться с сервером.",
+      errUnexpected: "Неожиданный ответ сервера",
+      noProblems: "Задачи с такими параметрами не найдены.",
+      resultRating: "Рейтинг",
+      resultTags: "Теги",
+      open: "Открыть на Codeforces"
+    }
+  };
+
+  // ===== 3. APP LOGIC =====
+  function app() {
+    // Build the list of ratings: 800, 900, ..., 3500
+    const allRatings = [];
+    for (let r = MIN_RATING; r <= MAX_RATING; r += RATING_STEP) allRatings.push(r);
+
+    return {
+      // --- state: everything the page displays lives here ---
+      lang: "en",
+      handle: "",
+      ratings: [],        // selected ratings; empty = any rating
+      tags: [],           // selected tags
+      allRatings: allRatings,
+      allTags: TAGS,
+      onlyNew: false,     // "Only new problems" checkbox
+      customDate: "",     // date chosen in the calendar ("YYYY-MM-DD") or ""
+      showDate: false,    // is the calendar field visible?
+      today: "",          // today's date, the latest date the calendar allows
+      loading: false,
+      handleError: "",    // holds a text key from TEXT, or "" if there is no error
+      notice: null,       // { type: "info" | "error", key: "...", extra: "..." } or null
+      problem: null,      // the problem returned by the backend
+
+      // --- runs once when the page loads ---
+      init() {
+        this.today = new Date().toISOString().slice(0, 10);
+        try {
+          const savedLang = localStorage.getItem("lang");
+          if (savedLang && TEXT[savedLang]) this.lang = savedLang;
+          this.handle = localStorage.getItem("handle") || "";
+        } catch (e) { /* localStorage may be unavailable: ignore */ }
+        this.setLang(this.lang);
+      },
+
+      // Returns the interface text for the current language
+      t(key) {
+        return TEXT[this.lang][key] || key;
+      },
+
+      setLang(lang) {
+        this.lang = lang;
+        document.documentElement.lang = lang;
+        document.title = TEXT[lang].title;
+        try { localStorage.setItem("lang", lang); } catch (e) {}
+      },
+
+      toggleRating(r) {
+        // add or remove the rating, keeping the list sorted
+        this.ratings = this.ratings.includes(r)
+          ? this.ratings.filter(x => x !== r)
+          : [...this.ratings, r].sort((a, b) => a - b);
+      },
+
+      toggleTag(tag) {
+        this.tags = this.tags.includes(tag)
+          ? this.tags.filter(x => x !== tag)
+          : [...this.tags, tag];
+      },
+
+      reset() {
+        this.ratings = [];
+        this.tags = [];
+        this.handleError = "";
+        this.onlyNew = false;
+        this.customDate = "";
+        this.showDate = false;
+        this.notice = null;
+        this.problem = null;
+      },
+
+      // Checks the form before sending. Returns true if everything is fine.
+      validate() {
+        this.handleError = this.handle.trim() === "" ? "errHandleEmpty" : "";
+        return !this.handleError;
+      },
+
+      // Unix time (in seconds) of the start date, or null if no date filter is active.
+      // A "YYYY-MM-DD" string is read as midnight UTC.
+      earliestTimestamp() {
+        const date = this.onlyNew ? NEW_PROBLEMS_DATE : this.customDate;
+        if (!date) return null;
+        const seconds = Math.floor(new Date(date).getTime() / 1000);
+        return isNaN(seconds) ? null : seconds;
+      },
+
+      // Link to the problem on Codeforces
+      problemUrl(p) {
+        return "https://codeforces.com/problemset/problem/" + p.contestId + "/" + p.index;
+      },
+
+      // The main action: send the request and handle every possible answer
+      async getProblem() {
+        this.notice = null;
+        this.problem = null;
+        if (!this.validate()) return;
+
+        // Build the query string:
+        // ?handle=...&rating=...&rating=...&tags=...&tags=...&earliestTimestampSeconds=...
+        // (rating, tags and the date are only added when the user chose them)
+        const params = new URLSearchParams();
+        params.append("handle", this.handle.trim());
+        this.ratings.forEach(r => params.append("rating", r));
+        this.tags.forEach(tag => params.append("tags", tag));
+        const earliest = this.earliestTimestamp();
+        if (earliest !== null) params.append("earliestTimestampSeconds", earliest);
+
+        this.loading = true;
+        try {
+          const response = await fetch(API_BASE + ENDPOINT + "?" + params.toString());
+
+          if (response.status === 200) {
+            // ASP.NET Core returns JSON in camelCase by default:
+            // contestId, index, name, rating, tags
+            this.problem = await response.json();
+            try { localStorage.setItem("handle", this.handle.trim()); } catch (e) {}
+          } else if (response.status === 204) {
+            this.notice = { type: "info", key: "noProblems" };
+          } else if (response.status === 404) {
+            // user does not exist: show the error next to the handle field
+            this.handleError = "errUserNotFound";
+          } else if (response.status === 500) {
+            // Codeforces did not respond
+            this.notice = { type: "error", key: "errCodeforces" };
+          } else {
+            this.notice = { type: "error", key: "errUnexpected", extra: response.status };
+          }
+        } catch (e) {
+          // fetch itself failed: backend is down, wrong address, CORS, no internet
+          this.notice = { type: "error", key: "errNetwork" };
+        } finally {
+          this.loading = false;
+        }
+      }
+    };
+  }
+</script>
+</body>
+</html>

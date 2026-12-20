@@ -1,0 +1,83 @@
+{
+  "format": 1,
+  "restore": {
+    "/home/takingover/Попыткивкодинг/CodeforcesAPIAPITest/CodeforcesAPIAPITest.csproj": {}
+  },
+  "projects": {
+    "/home/takingover/Попыткивкодинг/CodeforcesAPIAPITest/CodeforcesAPIAPITest.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "/home/takingover/Попыткивкодинг/CodeforcesAPIAPITest/CodeforcesAPIAPITest.csproj",
+        "projectName": "CodeforcesAPIAPITest",
+        "projectPath": "/home/takingover/Попыткивкодинг/CodeforcesAPIAPITest/CodeforcesAPIAPITest.csproj",
+        "packagesPath": "/home/takingover/.nuget/packages/",
+        "outputPath": "/home/takingover/Попыткивкодинг/CodeforcesAPIAPITest/obj/",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "/home/takingover/.nuget/NuGet/NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net9.0"
+        ],
+        "sources": {
+          "/usr/lib/dotnet/library-packs": {},
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net9.0": {
+            "targetAlias": "net9.0",
+            "projectReferences": {}
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        },
+        "SdkAnalysisLevel": "10.0.100"
+      },
+      "frameworks": {
+        "net9.0": {
+          "targetAlias": "net9.0",
+          "dependencies": {
+            "Microsoft.EntityFrameworkCore.Sqlite": {
+              "target": "Package",
+              "version": "[9.0.19, )"
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "downloadDependencies": [
+            {
+              "name": "Microsoft.NETCore.App.Host.linux-x64",
+              "version": "[9.0.23, 9.0.23]"
+            }
+          ],
+          "frameworkReferences": {
+            "Microsoft.AspNetCore.App": {
+              "privateAssets": "none"
+            },
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "/usr/lib/dotnet/sdk/10.0.116/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    }
+  }
+}

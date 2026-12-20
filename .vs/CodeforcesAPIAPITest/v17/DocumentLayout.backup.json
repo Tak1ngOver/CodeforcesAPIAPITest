@@ -1,0 +1,113 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\\u041F\u043E\u043F\u044B\u0442\u043A\u0438\u0432\u043A\u043E\u0434\u0438\u043D\u0433\\CodeforcesAPIAPITest\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{1F3D4369-5B51-4365-B9A0-9288DECB9889}|CodeforcesAPIAPITest.csproj|d:\\\u043F\u043E\u043F\u044B\u0442\u043A\u0438\u0432\u043A\u043E\u0434\u0438\u043D\u0433\\codeforcesapiapitest\\database\\codeforcesproblemscontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1F3D4369-5B51-4365-B9A0-9288DECB9889}|CodeforcesAPIAPITest.csproj|solutionrelative:database\\codeforcesproblemscontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1F3D4369-5B51-4365-B9A0-9288DECB9889}|CodeforcesAPIAPITest.csproj|d:\\\u043F\u043E\u043F\u044B\u0442\u043A\u0438\u0432\u043A\u043E\u0434\u0438\u043D\u0433\\codeforcesapiapitest\\domain\\codeforcesproblem.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1F3D4369-5B51-4365-B9A0-9288DECB9889}|CodeforcesAPIAPITest.csproj|solutionrelative:domain\\codeforcesproblem.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1F3D4369-5B51-4365-B9A0-9288DECB9889}|CodeforcesAPIAPITest.csproj|d:\\\u043F\u043E\u043F\u044B\u0442\u043A\u0438\u0432\u043A\u043E\u0434\u0438\u043D\u0433\\codeforcesapiapitest\\requesthandler\\requesthandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1F3D4369-5B51-4365-B9A0-9288DECB9889}|CodeforcesAPIAPITest.csproj|solutionrelative:requesthandler\\requesthandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1F3D4369-5B51-4365-B9A0-9288DECB9889}|CodeforcesAPIAPITest.csproj|d:\\\u043F\u043E\u043F\u044B\u0442\u043A\u0438\u0432\u043A\u043E\u0434\u0438\u043D\u0433\\codeforcesapiapitest\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1F3D4369-5B51-4365-B9A0-9288DECB9889}|CodeforcesAPIAPITest.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1F3D4369-5B51-4365-B9A0-9288DECB9889}|CodeforcesAPIAPITest.csproj|d:\\\u043F\u043E\u043F\u044B\u0442\u043A\u0438\u0432\u043A\u043E\u0434\u0438\u043D\u0433\\codeforcesapiapitest\\requestreciever\\requestrecievers.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1F3D4369-5B51-4365-B9A0-9288DECB9889}|CodeforcesAPIAPITest.csproj|solutionrelative:requestreciever\\requestrecievers.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 3,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{34e76e81-ee4a-11d0-ae2e-00a0c90fffc3}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:1:0:{d212f56b-c48a-434c-a121-1c5d80b59b9f}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "RequestHandler.cs",
+              "DocumentMoniker": "D:\\\u041F\u043E\u043F\u044B\u0442\u043A\u0438\u0432\u043A\u043E\u0434\u0438\u043D\u0433\\CodeforcesAPIAPITest\\RequestHandler\\RequestHandler.cs",
+              "RelativeDocumentMoniker": "RequestHandler\\RequestHandler.cs",
+              "ToolTip": "D:\\\u041F\u043E\u043F\u044B\u0442\u043A\u0438\u0432\u043A\u043E\u0434\u0438\u043D\u0433\\CodeforcesAPIAPITest\\RequestHandler\\RequestHandler.cs",
+              "RelativeToolTip": "RequestHandler\\RequestHandler.cs",
+              "ViewState": "AgIAAD0AAAAAAAAAAAD4v04AAAAMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-09-05T22:21:51.151Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "CodeforcesProblemsContext.cs",
+              "DocumentMoniker": "D:\\\u041F\u043E\u043F\u044B\u0442\u043A\u0438\u0432\u043A\u043E\u0434\u0438\u043D\u0433\\CodeforcesAPIAPITest\\Database\\CodeforcesProblemsContext.cs",
+              "RelativeDocumentMoniker": "Database\\CodeforcesProblemsContext.cs",
+              "ToolTip": "D:\\\u041F\u043E\u043F\u044B\u0442\u043A\u0438\u0432\u043A\u043E\u0434\u0438\u043D\u0433\\CodeforcesAPIAPITest\\Database\\CodeforcesProblemsContext.cs",
+              "RelativeToolTip": "Database\\CodeforcesProblemsContext.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABoAAAA1AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-09-05T21:37:17.343Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "CodeforcesProblem.cs",
+              "DocumentMoniker": "D:\\\u041F\u043E\u043F\u044B\u0442\u043A\u0438\u0432\u043A\u043E\u0434\u0438\u043D\u0433\\CodeforcesAPIAPITest\\Domain\\CodeforcesProblem.cs",
+              "RelativeDocumentMoniker": "Domain\\CodeforcesProblem.cs",
+              "ToolTip": "D:\\\u041F\u043E\u043F\u044B\u0442\u043A\u0438\u0432\u043A\u043E\u0434\u0438\u043D\u0433\\CodeforcesAPIAPITest\\Domain\\CodeforcesProblem.cs",
+              "RelativeToolTip": "Domain\\CodeforcesProblem.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAAtAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-09-05T21:14:14.562Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "RequestRecievers.cs",
+              "DocumentMoniker": "D:\\\u041F\u043E\u043F\u044B\u0442\u043A\u0438\u0432\u043A\u043E\u0434\u0438\u043D\u0433\\CodeforcesAPIAPITest\\RequestReciever\\RequestRecievers.cs",
+              "RelativeDocumentMoniker": "RequestReciever\\RequestRecievers.cs",
+              "ToolTip": "D:\\\u041F\u043E\u043F\u044B\u0442\u043A\u0438\u0432\u043A\u043E\u0434\u0438\u043D\u0433\\CodeforcesAPIAPITest\\RequestReciever\\RequestRecievers.cs",
+              "RelativeToolTip": "RequestReciever\\RequestRecievers.cs",
+              "ViewState": "AgIAAB8AAAAAAAAAAAAkwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-09-05T21:08:11.703Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Program.cs",
+              "DocumentMoniker": "D:\\\u041F\u043E\u043F\u044B\u0442\u043A\u0438\u0432\u043A\u043E\u0434\u0438\u043D\u0433\\CodeforcesAPIAPITest\\Program.cs",
+              "RelativeDocumentMoniker": "Program.cs",
+              "ToolTip": "D:\\\u041F\u043E\u043F\u044B\u0442\u043A\u0438\u0432\u043A\u043E\u0434\u0438\u043D\u0433\\CodeforcesAPIAPITest\\Program.cs",
+              "RelativeToolTip": "Program.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAUAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-09-05T20:08:21.851Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
